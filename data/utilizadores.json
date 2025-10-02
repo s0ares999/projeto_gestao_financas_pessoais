@@ -1,0 +1,16 @@
+[
+    {
+        "id": "1",
+        "nome": "Admin",
+        "email": "admin@financas.com",
+        "password": "admin123",
+        "perfil": "administrador"
+    },
+    {
+        "id": "2",
+        "nome": "Pedro",
+        "email": "pedro@exemplo.com",
+        "password": "senha123",
+        "perfil": "normal"
+    }
+]

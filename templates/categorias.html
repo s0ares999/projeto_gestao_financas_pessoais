@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categorias</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Categorias</h1>
+
+    <form method="POST">
+        Nome da Categoria: <input type="text" name="nome" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>Lista de Categorias</h2>
+    <table border="1">
+        <tr>
+            <th>Nome</th>
+            <th>Ações</th>
+        </tr>
+        {% for c in categorias %}
+        <tr>
+            <td>{{ c['nome'] }}</td>
+            <td><a href="/categorias/delete/{{ c['id'] }}">Eliminar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/dashboard">Voltar ao Dashboard</a>
+</body>
+</html>

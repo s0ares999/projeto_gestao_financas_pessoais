@@ -1,0 +1,22 @@
+[
+    {
+        "id": "c1",
+        "nome": "Alimentacao"
+    },
+    {
+        "id": "c2",
+        "nome": "Transportes"
+    },
+    {
+        "id": "c3",
+        "nome": "Lazer"
+    },
+    {
+        "id": "c4",
+        "nome": "Saude"
+    },
+    {
+        "id": "c5",
+        "nome": "Educacao"
+    }
+]

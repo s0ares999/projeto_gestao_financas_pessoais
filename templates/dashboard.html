@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Gestor de Finanças</h1>
+        <nav>
+            <a href="/transacoes">Transações</a>
+            {% if session['perfil'] == 'administrador' %}
+            <a href="/categorias">Categorias</a>
+            {% endif %}
+            <a href="/relatorios">Relatórios</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <div class="card">
+        <h2>Saldo Atual</h2>
+        <p>{{ saldo }}</p>
+    </div>
+
+</body>
+</html>

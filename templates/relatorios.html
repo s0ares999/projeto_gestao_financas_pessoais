@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Relatórios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Relatórios</h1>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/transacoes">Transações</a>
+            {% if session['perfil'] == 'administrador' %}
+            <a href="/categorias">Categorias</a>
+            {% endif %}
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Cards de resumo -->
+    <div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap;">
+        <div class="card">
+            <h2>Total Receitas</h2>
+            <p style="color: green;">{{ total_receitas }}</p>
+        </div>
+        <div class="card">
+            <h2>Total Despesas</h2>
+            <p style="color: red;">{{ total_despesas }}</p>
+        </div>
+        <div class="card">
+            <h2>Saldo Atual</h2>
+            <p>{{ saldo }}</p>
+        </div>
+    </div>
+
+    <!-- Gráfico de barras -->
+    <div style="margin-top: 30px; max-width: 600px;">
+        <canvas id="graficoBarras"></canvas>
+    </div>
+
+    <!-- Gráfico de pizza -->
+    <div style="margin-top: 30px; max-width: 600px;">
+        <canvas id="graficoPizza"></canvas>
+    </div>
+
+    <!-- Tabela de transações -->
+    <h2 style="margin-top: 40px;">Lista de Transações</h2>
+    <table>
+        <tr>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Data</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+        </tr>
+        {% for t in transacoes %}
+        <tr>
+            <td>{{ t['descricao'] }}</td>
+            <td>{{ t['valor'] }}</td>
+            <td>{{ t['data'] }}</td>
+            <td>{{ cat_dict[t['categoria_id']] if t['categoria_id'] in cat_dict else 'Desconhecida' }}</td>
+            <td>{{ t['tipo'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <script>
+        // Recebe os valores como string e converte para número
+        const totalReceitas = Number("{{ total_receitas|default(0)|float }}");
+        const totalDespesas = Number("{{ total_despesas|default(0)|float }}");
+
+        // Gráfico de barras: Receitas x Despesas
+        const ctxBarras = document.getElementById('graficoBarras').getContext('2d');
+        new Chart(ctxBarras, {
+            type: 'bar',
+            data: {
+                labels: ['Receitas', 'Despesas'],
+                datasets: [{
+                    label: 'Resumo Financeiro',
+                    data: [totalReceitas, totalDespesas],
+                    backgroundColor: ['green', 'red']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Gráfico de pizza: Percentual receitas vs despesas
+        const ctxPizza = document.getElementById('graficoPizza').getContext('2d');
+        new Chart(ctxPizza, {
+            type: 'pie',
+            data: {
+                labels: ['Receitas', 'Despesas'],
+                datasets: [{
+                    data: [totalReceitas, totalDespesas],
+                    backgroundColor: ['green', 'red']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+</body>
+</html>

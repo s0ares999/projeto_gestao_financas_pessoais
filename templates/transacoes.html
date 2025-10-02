@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transações</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Transações</h1>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <form method="POST">
+        <h2>Adicionar Transação</h2>
+        Descrição: <input type="text" name="descricao" required>
+        Valor: <input type="number" step="0.01" name="valor" required>
+        Data: <input type="date" name="data" required>
+        Categoria:
+        <select name="categoria">
+            {% for c in categorias %}
+            <option value="{{ c['id'] }}">{{ c['nome'] }}</option>
+            {% endfor %}
+        </select>
+        Tipo:
+        <select name="tipo">
+            <option value="Receita">Receita</option>
+            <option value="Despesa">Despesa</option>
+        </select>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>Lista de Transações</h2>
+    <table>
+        <tr>
+            <th>Descrição</th>
+            <th>Valor</th>
+            <th>Data</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th>Ações</th>
+        </tr>
+        {% for t in transacoes %}
+        <tr>
+            <td>{{ t['descricao'] }}</td>
+            <td>{{ t['valor'] }}</td>
+            <td>{{ t['data'] }}</td>
+            <td>{{ cat_dict[t['categoria_id']] if t['categoria_id'] in cat_dict else 'Desconhecida' }}</td>
+            <td>{{ t['tipo'] }}</td>
+            <td><a href="/transacoes/delete/{{ t['id'] }}">Eliminar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
