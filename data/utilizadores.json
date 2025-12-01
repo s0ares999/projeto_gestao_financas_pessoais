@@ -1,16 +1,9 @@
 [
     {
-        "id": "1",
-        "nome": "Admin",
-        "email": "admin@financas.com",
-        "password": "admin123",
-        "perfil": "administrador"
-    },
-    {
-        "id": "2",
-        "nome": "Pedro",
-        "email": "pedro@exemplo.com",
-        "password": "senha123",
+        "id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "nome": "Pedro Soares",
+        "email": "pedro_mdsoares@hotmail.com",
+        "password": "Pedro123",
         "perfil": "normal"
     }
 ]

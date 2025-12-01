@@ -82,6 +82,7 @@
                     <tr>
                         <th>Descrição</th>
                         <th>Valor</th>
+                        <th>Saldo</th> <!-- Nova Coluna -->
                         <th>Data</th>
                         <th>Categoria</th>
                         <th>Tipo</th>
@@ -89,12 +90,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for t in transacoes|sort(attribute='data', reverse=true) %}
+                    <!-- Removemos o sort do Jinja aqui porque já ordenamos no Python -->
+                    {% for t in transacoes %}
                     <tr>
                         <td>{{ t['descricao'] }}</td>
+                        
+                        <!-- Coluna Valor -->
                         <td class="{{ 'positivo' if t['tipo'] == 'receita' else 'negativo' }}" style="font-weight: 600;">
                             {{ format_euro(t['valor']) }}
                         </td>
+
+                        <!-- Nova Coluna Saldo Após -->
+                        <td class="{{ 'positivo' if t['saldo_apos'] >= 0 else 'negativo' }}" style="font-weight: bold; color: #666;">
+                            {{ format_euro(t['saldo_apos']) }}
+                        </td>
+
                         <td>{{ t['data'].strftime('%d/%m/%Y') }}</td>
                         <td><span class="badge">{{ cat_dict[t['categoria_id']] if t['categoria_id'] in cat_dict else 'Desconhecida' }}</span></td>
                         <td>
@@ -103,6 +113,7 @@
                             </span>
                         </td>
                         <td class="actions" style="justify-content: center;">
+                            <!-- ... botões de ação ... -->
                             <button 
                                 onclick="editarTransacao(this.dataset.transaction)"
                                 class="button edit" 

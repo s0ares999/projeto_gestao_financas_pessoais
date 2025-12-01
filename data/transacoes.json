@@ -1,26 +1,38 @@
 [
     {
-        "id": "t1",
-        "descricao": "Salario",
-        "valor": 1500.0,
-        "data": "2023-10-01",
+        "id": "t1764632264",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Salario Novembro",
+        "valor": 547.0,
+        "data": "2025-11-27",
         "categoria_id": "c6",
         "tipo": "receita"
     },
     {
-        "id": "t2",
-        "descricao": "Supermercado",
-        "valor": 200.5,
-        "data": "2023-10-05",
-        "categoria_id": "c1",
+        "id": "t1764632281",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Gasolina",
+        "valor": 30.0,
+        "data": "2025-11-28",
+        "categoria_id": "c2",
         "tipo": "despesa"
     },
     {
-        "id": "t3",
+        "id": "t1764632302",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Gasolina",
-        "valor": 60.0,
-        "data": "2023-10-10",
+        "valor": 25.0,
+        "data": "2025-11-29",
         "categoria_id": "c2",
+        "tipo": "despesa"
+    },
+    {
+        "id": "t1764632444",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Prendas Natal",
+        "valor": 45.0,
+        "data": "2025-12-29",
+        "categoria_id": "c3",
         "tipo": "despesa"
     }
 ]

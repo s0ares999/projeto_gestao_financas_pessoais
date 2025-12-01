@@ -33,6 +33,14 @@
         </nav>
     </header>
 
+    <!-- Mensagem de Boas-vindas -->
+    <div style="margin-bottom: 2rem;">
+        <h2 style="color: var(--primary); font-size: 1.8rem;">
+            Bem-vindo, <span style="font-weight: 800;">{{ session['nome'] }}</span>! 👋
+        </h2>
+        <p style="color: #666;">Aqui está o resumo da sua atividade financeira.</p>
+    </div>
+
     <div class="dashboard-grid">
         <div class="card">
             <h2><i class="fas fa-arrow-up" style="color: var(--success);"></i> Total Receitas</h2>

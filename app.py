@@ -20,25 +20,44 @@ def register():
         nome = request.form["nome"]
         email = request.form["email"]
         password = request.form["password"]
-        usuario = Utilizador(nome, email, password)
-        usuarios = carregar_dados("data/usuarios.json")
-        usuarios.append(usuario.__dict__)
-        salvar_dados("data/usuarios.json", usuarios)
-        return redirect("/login")
+        
+        # 1. Cria o objeto (O ID é gerado automaticamente dentro da classe Utilizador)
+        novo_utilizador = Utilizador(nome, email, password)
+        
+        # 2. Carrega a lista do ficheiro correto: utilizadores.json
+        utilizadores = carregar_dados("data/utilizadores.json")
+        
+        # 3. Adiciona à lista de utilizadores
+        utilizadores.append(novo_utilizador.__dict__)
+        
+        # 4. Salva no ficheiro correto
+        salvar_dados("data/utilizadores.json", utilizadores)
+        
+        # 5. CORREÇÃO DO ERRO: Usa o ID do objeto criado (novo_utilizador.id)
+        # em vez da variável 'novo_id' que não existia.
+        session["user_id"] = novo_utilizador.id
+        session["perfil"] = "utilizador"
+        session["nome"] = nome
+        
+        return redirect("/dashboard")
     return render_template("register.html")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
         email = request.form["email"]
-        senha = request.form["password"]
-        user = buscar_usuario(email, senha)
-        if user:
-            session["user_id"] = user["id"]
-            session["perfil"] = user["perfil"]
-            return redirect("/dashboard")
-        else:
-            return "Login falhou"
+        password = request.form["password"]
+        
+        utilizadores = carregar_dados("data/utilizadores.json")
+        
+        for u in utilizadores:
+            if u["email"] == email and u["password"] == password:
+                session["user_id"] = u["id"]
+                session["perfil"] = u["perfil"]
+                session["nome"] = u["nome"]  # <--- ADICIONE ESTA LINHA
+                return redirect("/dashboard")
+                
+        # ... código de erro ...
     return render_template("login.html")
 
 @app.route("/logout")
@@ -57,16 +76,18 @@ def dashboard():
     if "user_id" not in session:
         return redirect("/login")
         
-    transacoes = carregar_dados("data/transacoes.json")
+    todas_transacoes = carregar_dados("data/transacoes.json")
     
-    # --- CORREÇÃO IMPORTANTE: Converter datas de string para objeto datetime ---
+    # --- FILTRO DE UTILIZADOR ---
+    # Só carrega transações que tenham o user_id igual ao da sessão
+    transacoes = [t for t in todas_transacoes if t.get("user_id") == session["user_id"]]
+    
+    # Converter datas
     for t in transacoes:
         if isinstance(t['data'], str):
             try:
                 t['data'] = datetime.strptime(t['data'], '%Y-%m-%d')
-            except ValueError:
-                pass # Se a data estiver inválida, mantém como string
-    # -------------------------------------------------------------------------
+            except ValueError: pass
 
     total_receitas = sum(t["valor"] for t in transacoes if t["tipo"] == "receita")
     total_despesas = sum(t["valor"] for t in transacoes if t["tipo"] == "despesa")
@@ -87,14 +108,39 @@ def transacoes():
     if "user_id" not in session:
         return redirect("/login")
     
-    transacoes = carregar_dados("data/transacoes.json")
+    todas_transacoes = carregar_dados("data/transacoes.json")
     categorias = carregar_dados("data/categorias.json")
     cat_dict = {c['id']: c['nome'] for c in categorias}
 
-    # Converter strings de data para objetos datetime para ordenação correta
-    for t in transacoes:
-        if isinstance(t['data'], str):
-            t['data'] = datetime.strptime(t['data'], '%Y-%m-%d')
+    transacoes_usuario = [t for t in todas_transacoes if t.get("user_id") == session["user_id"]]
+
+    # Preparar lista para exibição (converter datas)
+    transacoes_exibicao = []
+    for t in transacoes_usuario:
+        t_copy = t.copy()
+        if isinstance(t_copy['data'], str):
+            try:
+                t_copy['data'] = datetime.strptime(t_copy['data'], '%Y-%m-%d')
+            except ValueError: pass
+        transacoes_exibicao.append(t_copy)
+
+    # --- LÓGICA DO SALDO ACUMULADO ---
+    # 1. Ordenar por data (Crescente) para calcular o saldo corretamente
+    transacoes_exibicao.sort(key=lambda x: x['data'])
+
+    saldo_acumulado = 0
+    for t in transacoes_exibicao:
+        if t['tipo'] == 'receita':
+            saldo_acumulado += t['valor']
+        else:
+            saldo_acumulado -= t['valor']
+        
+        # Adiciona este campo temporário apenas para mostrar na tabela
+        t['saldo_apos'] = saldo_acumulado
+
+    # 2. Ordenar por data (Decrescente) para exibição (mais recentes primeiro)
+    transacoes_exibicao.sort(key=lambda x: x['data'], reverse=True)
+    # ----------------------------------
 
     if request.method == "POST":
         descricao = request.form["descricao"]
@@ -103,39 +149,34 @@ def transacoes():
         categoria_id = request.form["categoria"]
         tipo = request.form["tipo"]
 
-        # REQUISITO: Validação de valores negativos
         if valor < 0:
-            # Em um cenário real, usaríamos flash messages. 
-            # Aqui, impedimos o salvamento.
             return render_template("transacoes.html", 
-                                 transacoes=transacoes, 
+                                 transacoes=transacoes_exibicao, 
                                  categorias=categorias, 
                                  cat_dict=cat_dict, 
-                                 format_euro=format_euro,
-                                 erro="O valor não pode ser negativo.")
+                                 format_euro=format_euro, 
+                                 erro="Valor negativo inválido.")
 
-        # Gerar ID único (usando timestamp para simplicidade)
         novo_id = f"t{int(datetime.now().timestamp())}"
         
         nova_transacao = {
             "id": novo_id,
+            "user_id": session["user_id"],
             "descricao": descricao,
             "valor": valor,
-            "data": data, # Salva como string no JSON
+            "data": data,
             "categoria_id": categoria_id,
             "tipo": tipo
         }
         
-        # Recarregar dados originais para salvar (pois convertemos datas acima)
-        dados_originais = carregar_dados("data/transacoes.json")
-        dados_originais.append(nova_transacao)
-        salvar_dados("data/transacoes.json", dados_originais)
+        todas_transacoes.append(nova_transacao)
+        salvar_dados("data/transacoes.json", todas_transacoes)
         
         return redirect("/transacoes")
 
     return render_template(
         "transacoes.html", 
-        transacoes=transacoes, 
+        transacoes=transacoes_exibicao, 
         categorias=categorias, 
         cat_dict=cat_dict,
         format_euro=format_euro
@@ -147,38 +188,37 @@ def relatorios():
     if "user_id" not in session:
         return redirect("/login")
         
-    transacoes = carregar_dados("data/transacoes.json")
+    todas_transacoes = carregar_dados("data/transacoes.json")
     categorias = carregar_dados("data/categorias.json")
     
-    # REQUISITO: Filtro por período definido
+    # --- FILTRO DE UTILIZADOR ---
+    transacoes_usuario = [t for t in todas_transacoes if t.get("user_id") == session["user_id"]]
+    
     data_inicio = request.form.get('data_inicio')
     data_fim = request.form.get('data_fim')
     
     transacoes_filtradas = []
     
     if data_inicio and data_fim:
-        for t in transacoes:
-            # Comparação de strings YYYY-MM-DD funciona corretamente
+        for t in transacoes_usuario:
             if data_inicio <= t['data'] <= data_fim:
                 transacoes_filtradas.append(t)
     else:
-        transacoes_filtradas = transacoes
+        transacoes_filtradas = transacoes_usuario
 
-    # Calcular totais com base nas transações filtradas
     total_receitas = sum(t["valor"] for t in transacoes_filtradas if t["tipo"] == "receita")
     total_despesas = sum(t["valor"] for t in transacoes_filtradas if t["tipo"] == "despesa")
     saldo = total_receitas - total_despesas
 
     cat_dict = {c["id"]: c["nome"] for c in categorias}
 
-    # Preparar dados para gráficos
     nomes_categorias = []
     valores_categorias = []
     
     for c in categorias:
         total_cat = sum(t["valor"] for t in transacoes_filtradas 
                       if t["categoria_id"] == c["id"] and t["tipo"] == "despesa")
-        if total_cat > 0: # Só adiciona ao gráfico se tiver valor
+        if total_cat > 0:
             nomes_categorias.append(c["nome"])
             valores_categorias.append(total_cat)
 
@@ -192,8 +232,8 @@ def relatorios():
         nomes_categorias=nomes_categorias,
         valores_categorias=valores_categorias,
         format_euro=format_euro,
-        data_inicio=data_inicio, # Para manter o valor no input
-        data_fim=data_fim        # Para manter o valor no input
+        data_inicio=data_inicio,
+        data_fim=data_fim
     )
 
 # -------------------- Gestão de Categorias (CRUD) -------------------- #
