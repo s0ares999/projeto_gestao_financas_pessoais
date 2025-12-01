@@ -1,18 +1,26 @@
 [
     {
-        "id": "8fb7b496-51b7-4796-99ad-ad1d9d8343cf",
-        "descricao": "Cafe",
-        "valor": 0.8,
-        "data": "2025-10-01",
+        "id": "t1",
+        "descricao": "Salario",
+        "valor": 1500.0,
+        "data": "2023-10-01",
+        "categoria_id": "c6",
+        "tipo": "receita"
+    },
+    {
+        "id": "t2",
+        "descricao": "Supermercado",
+        "valor": 200.5,
+        "data": "2023-10-05",
         "categoria_id": "c1",
         "tipo": "despesa"
     },
     {
-        "id": "fe65b75c-cea8-4381-888c-2911c063084a",
-        "descricao": "Pao",
-        "valor": 1.3,
-        "data": "2025-10-01",
-        "categoria_id": "c1",
+        "id": "t3",
+        "descricao": "Gasolina",
+        "valor": 60.0,
+        "data": "2023-10-10",
+        "categoria_id": "c2",
         "tipo": "despesa"
     }
 ]

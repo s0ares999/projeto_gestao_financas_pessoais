@@ -1,16 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gestor Financeiro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <h1>Login</h1>
-    <form method="POST">
-        Email: <input type="email" name="email" required><br>
-        Password: <input type="password" name="password" required><br>
-        <button type="submit">Login</button>
-    </form>
-    <a href="/register">Ainda não tem conta? Registrar</a>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div style="margin-bottom: 1rem;">
+                    <i class="fas fa-user-circle" style="font-size: 3rem; color: var(--primary);"></i>
+                </div>
+                <h2>Bem-vindo</h2>
+                <p>Insira as suas credenciais para entrar</p>
+            </div>
+            
+            <!-- Note que a action é /login e NÃO tem campo de Nome -->
+            <form action="/login" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" placeholder="Sua password" required>
+                </div>
+
+                <button type="submit" class="btn-block">
+                    Entrar
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Ainda não tem conta? <a href="/register">Registe-se aqui</a></p>
+                <p style="margin-top: 15px;">
+                    <a href="/" style="color: #999; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                        <i class="fas fa-arrow-left"></i> Voltar à página inicial
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

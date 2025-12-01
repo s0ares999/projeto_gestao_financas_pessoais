@@ -1,17 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-    <title>Registrar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registo - Gestor Financeiro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <h1>Registrar</h1>
-    <form method="POST">
-        Nome: <input type="text" name="nome" required><br>
-        Email: <input type="email" name="email" required><br>
-        Password: <input type="password" name="password" required><br>
-        <button type="submit">Registrar</button>
-    </form>
-    <a href="/login">Já tem conta? Login</a>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div style="margin-bottom: 1rem;">
+                    <i class="fas fa-user-plus" style="font-size: 3rem; color: var(--success);"></i>
+                </div>
+                <h2>Criar Conta</h2>
+                <p>Junte-se a nós e comece a controlar as suas finanças</p>
+            </div>
+            
+            <form action="/register" method="POST" class="auth-form">
+                <div class="form-group">
+                    <label for="nome"><i class="fas fa-user"></i> Nome</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" name="email" placeholder="exemplo@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" placeholder="Escolha uma password segura" required>
+                </div>
+
+                <button type="submit" class="btn-block" style="background-color: var(--success);">
+                    Registar Conta
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Já tem uma conta? <a href="/login">Faça Login aqui</a></p>
+                <p style="margin-top: 15px;">
+                    <a href="/" style="color: #999; font-size: 0.9rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                        <i class="fas fa-arrow-left"></i> Voltar à página inicial
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

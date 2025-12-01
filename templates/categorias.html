@@ -1,31 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-    <title>Categorias</title>
+    <meta charset="UTF-8">
+    <title>Categorias - Gestor Financeiro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <h1>Categorias</h1>
+    <header class="navbar">
+        <div class="navbar-brand">
+            <h1>Gestor de Finanças</h1>
+        </div>
+        <nav class="navbar-menu">
+            <a href="/dashboard" class="nav-item">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="/transacoes" class="nav-item">
+                <i class="fas fa-exchange-alt"></i> Transações
+            </a>
+            <a href="/categorias" class="nav-item active">
+                <i class="fas fa-tags"></i> Categorias
+            </a>
+            <a href="/relatorios" class="nav-item">
+                <i class="fas fa-file-alt"></i> Relatórios
+            </a>
+            <a href="/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </nav>
+    </header>
 
-    <form method="POST">
-        Nome da Categoria: <input type="text" name="nome" required>
-        <button type="submit">Adicionar</button>
-    </form>
+    <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+        <!-- Formulário de Adição -->
+        <div class="card" style="height: fit-content;">
+            <div class="card-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+                <h2><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Nova Categoria</h2>
+            </div>
+            <form method="post">
+                <div class="form-group">
+                    <label for="nome">Nome da Categoria</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: Investimentos" required>
+                </div>
+                <button type="submit" class="button primary" style="width: 100%;">
+                    <i class="fas fa-save"></i> Adicionar Categoria
+                </button>
+            </form>
+        </div>
 
-    <h2>Lista de Categorias</h2>
-    <table border="1">
-        <tr>
-            <th>Nome</th>
-            <th>Ações</th>
-        </tr>
-        {% for c in categorias %}
-        <tr>
-            <td>{{ c['nome'] }}</td>
-            <td><a href="/categorias/delete/{{ c['id'] }}">Eliminar</a></td>
-        </tr>
-        {% endfor %}
-    </table>
-
-    <a href="/dashboard">Voltar ao Dashboard</a>
+        <!-- Lista de Categorias -->
+        <div class="card">
+            <div class="card-header" style="margin-bottom: 1rem;">
+                <h2><i class="fas fa-list"></i> Categorias Existentes</h2>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th style="width: 100px; text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in categorias %}
+                    <tr>
+                        <td>
+                            <span class="badge" style="font-size: 1rem;">{{ c['nome'] }}</span>
+                        </td>
+                        <td style="text-align: center;">
+                            <a href="/categorias/delete/{{ c['id'] }}" 
+                               class="button delete" 
+                               onclick="return confirm('Tem certeza? Isso pode afetar transações existentes.')"
+                               title="Excluir Categoria">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>

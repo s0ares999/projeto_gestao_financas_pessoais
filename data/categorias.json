@@ -18,5 +18,9 @@
     {
         "id": "c5",
         "nome": "Educacao"
+    },
+    {
+        "id": "c6",
+        "nome": "Salario"
     }
 ]

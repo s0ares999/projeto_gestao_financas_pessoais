@@ -1,57 +1,241 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-    <title>Transações</title>
+    <meta charset="UTF-8">
+    <title>Transações - Gestor Financeiro</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <header>
-        <h1>Transações</h1>
-        <nav>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/logout">Logout</a>
+    <header class="navbar">
+        <div class="navbar-brand">
+            <h1>Gestor de Finanças</h1>
+        </div>
+        <nav class="navbar-menu">
+            <a href="/dashboard" class="nav-item">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="/transacoes" class="nav-item active">
+                <i class="fas fa-exchange-alt"></i> Transações
+            </a>
+            {% if session['perfil'] == 'administrador' %}
+            <a href="/categorias" class="nav-item">
+                <i class="fas fa-tags"></i> Categorias
+            </a>
+            {% endif %}
+            <a href="/relatorios" class="nav-item">
+                <i class="fas fa-file-alt"></i> Relatórios
+            </a>
+            <a href="/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
         </nav>
     </header>
 
-    <form method="POST">
-        <h2>Adicionar Transação</h2>
-        Descrição: <input type="text" name="descricao" required>
-        Valor: <input type="number" step="0.01" name="valor" required>
-        Data: <input type="date" name="data" required>
-        Categoria:
-        <select name="categoria">
-            {% for c in categorias %}
-            <option value="{{ c['id'] }}">{{ c['nome'] }}</option>
-            {% endfor %}
-        </select>
-        Tipo:
-        <select name="tipo">
-            <option value="Receita">Receita</option>
-            <option value="Despesa">Despesa</option>
-        </select>
-        <button type="submit">Adicionar</button>
-    </form>
+    <!-- Formulário de Nova Transação -->
+    <div class="card" style="margin-bottom: 2rem;">
+        <div class="card-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
+            <h2><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Nova Transação</h2>
+        </div>
+        <form method="post" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; align-items: end;">
+            <div class="form-group" style="margin: 0;">
+                <label for="descricao">Descrição</label>
+                <input type="text" id="descricao" name="descricao" placeholder="Ex: Supermercado" required>
+            </div>
+            <div class="form-group" style="margin: 0;">
+                <label for="valor">Valor (€)</label>
+                <input type="number" id="valor" name="valor" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-group" style="margin: 0;">
+                <label for="data">Data</label>
+                <input type="date" id="data" name="data" required>
+            </div>
+            <div class="form-group" style="margin: 0;">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria" required>
+                    {% for categoria in categorias %}
+                    <option value="{{ categoria['id'] }}">{{ categoria['nome'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group" style="margin: 0;">
+                <label for="tipo">Tipo</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="receita">Receita</option>
+                    <option value="despesa">Despesa</option>
+                </select>
+            </div>
+            <button type="submit" class="button primary" style="height: 42px; margin-bottom: 2px;">
+                <i class="fas fa-save"></i> Adicionar
+            </button>
+        </form>
+    </div>
 
-    <h2>Lista de Transações</h2>
-    <table>
-        <tr>
-            <th>Descrição</th>
-            <th>Valor</th>
-            <th>Data</th>
-            <th>Categoria</th>
-            <th>Tipo</th>
-            <th>Ações</th>
-        </tr>
-        {% for t in transacoes %}
-        <tr>
-            <td>{{ t['descricao'] }}</td>
-            <td>{{ t['valor'] }}</td>
-            <td>{{ t['data'] }}</td>
-            <td>{{ cat_dict[t['categoria_id']] if t['categoria_id'] in cat_dict else 'Desconhecida' }}</td>
-            <td>{{ t['tipo'] }}</td>
-            <td><a href="/transacoes/delete/{{ t['id'] }}">Eliminar</a></td>
-        </tr>
-        {% endfor %}
-    </table>
+    <!-- Lista de Transações -->
+    <div class="card">
+        <div class="card-header" style="margin-bottom: 1rem;">
+            <h2><i class="fas fa-list"></i> Histórico de Transações</h2>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Data</th>
+                        <th>Categoria</th>
+                        <th>Tipo</th>
+                        <th style="text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transacoes|sort(attribute='data', reverse=true) %}
+                    <tr>
+                        <td>{{ t['descricao'] }}</td>
+                        <td class="{{ 'positivo' if t['tipo'] == 'receita' else 'negativo' }}" style="font-weight: 600;">
+                            {{ format_euro(t['valor']) }}
+                        </td>
+                        <td>{{ t['data'].strftime('%d/%m/%Y') }}</td>
+                        <td><span class="badge">{{ cat_dict[t['categoria_id']] if t['categoria_id'] in cat_dict else 'Desconhecida' }}</span></td>
+                        <td>
+                            <span class="badge {{ 'badge-success' if t['tipo'] == 'receita' else 'badge-danger' }}">
+                                {{ t['tipo']|title }}
+                            </span>
+                        </td>
+                        <td class="actions" style="justify-content: center;">
+                            <button 
+                                onclick="editarTransacao(this.dataset.transaction)"
+                                class="button edit" 
+                                title="Editar"
+                                data-transaction='{{ t|tojson|safe }}'>
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <a href="/transacoes/delete/{{ t['id'] }}" 
+                               class="button delete" 
+                               title="Excluir"
+                               onclick="return confirm('Tem certeza que deseja excluir esta transação?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal de Edição (Mantido igual, apenas garantindo que está aqui) -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Transação</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="editForm" method="post">
+                <input type="hidden" id="edit_id" name="id">
+                <div class="form-group">
+                    <label for="edit_descricao">Descrição:</label>
+                    <input type="text" id="edit_descricao" name="descricao" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_valor">Valor (€):</label>
+                    <input type="number" id="edit_valor" name="valor" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_data">Data:</label>
+                    <input type="date" id="edit_data" name="data" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_categoria">Categoria:</label>
+                    <select id="edit_categoria" name="categoria" required>
+                        {% for categoria in categorias %}
+                        <option value="{{ categoria['id'] }}">{{ categoria['nome'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit_tipo">Tipo:</label>
+                    <select id="edit_tipo" name="tipo" required>
+                        <option value="receita">Receita</option>
+                        <option value="despesa">Despesa</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="button primary">Salvar Alterações</button>
+                    <button type="button" class="button secondary" onclick="closeModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #666;
+        }
+    </style>
+
+    <script>
+        const modal = document.getElementById('editModal');
+        const editForm = document.getElementById('editForm');
+
+        function editarTransacao(transactionStr) {
+            try {
+                const dados = JSON.parse(transactionStr);
+                
+                document.getElementById('edit_id').value = dados.id;
+                document.getElementById('edit_descricao').value = dados.descricao;
+                document.getElementById('edit_valor').value = dados.valor;
+                document.getElementById('edit_data').value = dados.data.split('T')[0];
+                document.getElementById('edit_categoria').value = dados.categoria_id;
+                document.getElementById('edit_tipo').value = dados.tipo.toLowerCase();
+                
+                editForm.action = `/transacoes/edit/${dados.id}`;
+                modal.style.display = 'block';
+            } catch (error) {
+                console.error('Erro ao editar transação:', error);
+                alert('Erro ao carregar os dados da transação');
+            }
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+            editForm.reset();
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+        }
+
+        document.querySelector('.close').onclick = closeModal;
+    </script>
 </body>
 </html>

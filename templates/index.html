@@ -1,11 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt">
 <head>
-    <title>Finanças Pessoais</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Finanças Pessoais</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
 <body>
-    <h1>Bem-vindo ao Gestor de Finanças Pessoais</h1>
-    <a href="/login">Login</a> | <a href="/register">Registar</a>
+    <div class="hero-container">
+        <div class="hero-icon" style="font-size: 4rem; margin-bottom: 1rem;">
+            <i class="fas fa-wallet"></i>
+        </div>
+        <h1 class="hero-title">Controle o seu Futuro</h1>
+        <p class="hero-subtitle">
+            Gerencie as suas receitas e despesas de forma simples, intuitiva e eficiente. 
+            Tome decisões financeiras inteligentes hoje.
+        </p>
+        <div class="hero-buttons">
+            <a href="/login" class="btn-hero btn-primary-hero">Entrar</a>
+            <a href="/register" class="btn-hero btn-outline-hero">Criar Conta</a>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" style="padding: 0 2rem; max-width: 1200px; margin: 0 auto;">
+        <div class="card" style="text-align: center;">
+            <i class="fas fa-chart-pie" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+            <h2>Visualização Clara</h2>
+            <p style="font-size: 1rem; font-weight: normal; color: #666;">Gráficos intuitivos para entender para onde vai o seu dinheiro.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+            <h2>Acesso Fácil</h2>
+            <p style="font-size: 1rem; font-weight: normal; color: #666;">Aceda às suas finanças em qualquer lugar, a qualquer hora.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <i class="fas fa-lock" style="font-size: 2rem; color: var(--warning); margin-bottom: 1rem;"></i>
+            <h2>Segurança</h2>
+            <p style="font-size: 1rem; font-weight: normal; color: #666;">Os seus dados estão seguros e são apenas seus.</p>
+        </div>
+    </div>
 </body>
 </html>
