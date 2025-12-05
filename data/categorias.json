@@ -22,5 +22,9 @@
     {
         "id": "c6",
         "nome": "Salario"
+    },
+    {
+        "id": "cat_subs_auto",
+        "nome": "Subscri\u00e7\u00f5es"
     }
 ]

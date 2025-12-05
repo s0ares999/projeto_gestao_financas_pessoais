@@ -18,6 +18,10 @@
             <a href="/transacoes" class="nav-item active">
                 <i class="fas fa-exchange-alt"></i> Transações
             </a>
+            <!-- NOVO LINK -->
+            <a href="/subscricoes" class="nav-item">
+                <i class="fas fa-calendar-check"></i> Subscrições
+            </a>
             {% if session['perfil'] == 'administrador' %}
             <a href="/categorias" class="nav-item">
                 <i class="fas fa-tags"></i> Categorias
@@ -32,49 +36,71 @@
         </nav>
     </header>
 
-    <!-- Formulário de Nova Transação -->
-    <div class="card" style="margin-bottom: 2rem;">
-        <div class="card-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
-            <h2><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Nova Transação</h2>
+    <!-- Layout de Topo: Formulário + Gráfico (Mesma Altura) -->
+    <!-- align-items: stretch garante que ambos têm a mesma altura -->
+    <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr; align-items: stretch; gap: 20px;">
+        
+        <!-- 1. Formulário -->
+        <div class="card" style="height: 100%;">
+            <h2>Nova Transação</h2>
+            <form method="post" class="transaction-form">
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <input type="text" name="descricao" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" name="valor" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" name="data" required>
+                </div>
+                
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <label style="margin-bottom: 0;">Categoria</label>
+                        <button type="button" onclick="abrirModalCategoria()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.8rem; font-weight: bold;">
+                            <i class="fas fa-plus"></i> Nova
+                        </button>
+                    </div>
+                    <select name="categoria" required>
+                        {% for c in categorias %}
+                        <option value="{{ c['id'] }}">{{ c['nome'] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select name="tipo" required>
+                        <option value="despesa">Despesa</option>
+                        <option value="receita">Receita</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="button primary" style="width: 100%;">Adicionar</button>
+            </form>
         </div>
-        <form method="post" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; align-items: end;">
-            <div class="form-group" style="margin: 0;">
-                <label for="descricao">Descrição</label>
-                <input type="text" id="descricao" name="descricao" placeholder="Ex: Supermercado" required>
+
+        <!-- 2. Gráfico -->
+        <!-- display: flex e flex-direction: column fazem o conteúdo esticar -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%;">
+            <h3>Gastos - Últimos 7 Dias</h3>
+            
+            <!-- flex: 1 faz esta div ocupar todo o espaço restante do cartão -->
+            <div style="flex: 1; position: relative; width: 100%; min-height: 0;">
+                <canvas id="semanaChart"></canvas>
             </div>
-            <div class="form-group" style="margin: 0;">
-                <label for="valor">Valor (€)</label>
-                <input type="number" id="valor" name="valor" step="0.01" placeholder="0.00" required>
-            </div>
-            <div class="form-group" style="margin: 0;">
-                <label for="data">Data</label>
-                <input type="date" id="data" name="data" required>
-            </div>
-            <div class="form-group" style="margin: 0;">
-                <label for="categoria">Categoria</label>
-                <select id="categoria" name="categoria" required>
-                    {% for categoria in categorias %}
-                    <option value="{{ categoria['id'] }}">{{ categoria['nome'] }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="form-group" style="margin: 0;">
-                <label for="tipo">Tipo</label>
-                <select id="tipo" name="tipo" required>
-                    <option value="receita">Receita</option>
-                    <option value="despesa">Despesa</option>
-                </select>
-            </div>
-            <button type="submit" class="button primary" style="height: 42px; margin-bottom: 2px;">
-                <i class="fas fa-save"></i> Adicionar
-            </button>
-        </form>
+        </div>
     </div>
 
-    <!-- Lista de Transações -->
+    <!-- Tabela de Histórico (Mantém-se igual) -->
     <div class="card">
-        <div class="card-header" style="margin-bottom: 1rem;">
-            <h2><i class="fas fa-list"></i> Histórico de Transações</h2>
+        <div class="card-header">
+            <h3><i class="fas fa-list"></i> Histórico de Transações</h3>
         </div>
         <div style="overflow-x: auto;">
             <table>
@@ -113,7 +139,6 @@
                             </span>
                         </td>
                         <td class="actions" style="justify-content: center;">
-                            <!-- ... botões de ação ... -->
                             <button 
                                 onclick="editarTransacao(this.dataset.transaction)"
                                 class="button edit" 
@@ -121,6 +146,7 @@
                                 data-transaction='{{ t|tojson|safe }}'>
                                 <i class="fas fa-edit"></i>
                             </button>
+                            
                             <a href="/transacoes/delete/{{ t['id'] }}" 
                                class="button delete" 
                                title="Excluir"
@@ -138,43 +164,60 @@
     <!-- Modal de Edição (Mantido igual, apenas garantindo que está aqui) -->
     <div id="editModal" class="modal">
         <div class="modal-content">
-            <div class="modal-header">
-                <h2>Editar Transação</h2>
-                <span class="close">&times;</span>
-            </div>
-            <form id="editForm" method="post">
+            <span class="close">&times;</span>
+            <h2>Editar Transação</h2>
+            <form id="editForm" method="post" action="/transacoes/edit">
                 <input type="hidden" id="edit_id" name="id">
+                
                 <div class="form-group">
-                    <label for="edit_descricao">Descrição:</label>
+                    <label>Descrição</label>
                     <input type="text" id="edit_descricao" name="descricao" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="edit_valor">Valor (€):</label>
+                    <label>Valor (€)</label>
                     <input type="number" id="edit_valor" name="valor" step="0.01" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="edit_data">Data:</label>
+                    <label>Data</label>
+                    <!-- O ID deve ser edit_data -->
                     <input type="date" id="edit_data" name="data" required>
                 </div>
+                
                 <div class="form-group">
-                    <label for="edit_categoria">Categoria:</label>
+                    <label>Categoria</label>
                     <select id="edit_categoria" name="categoria" required>
-                        {% for categoria in categorias %}
-                        <option value="{{ categoria['id'] }}">{{ categoria['nome'] }}</option>
+                        {% for c in categorias %}
+                        <option value="{{ c['id'] }}">{{ c['nome'] }}</option>
                         {% endfor %}
                     </select>
                 </div>
+                
                 <div class="form-group">
-                    <label for="edit_tipo">Tipo:</label>
+                    <label>Tipo</label>
                     <select id="edit_tipo" name="tipo" required>
                         <option value="receita">Receita</option>
                         <option value="despesa">Despesa</option>
                     </select>
                 </div>
-                <div class="form-actions">
-                    <button type="submit" class="button primary">Salvar Alterações</button>
-                    <button type="button" class="button secondary" onclick="closeModal()">Cancelar</button>
+                
+                <button type="submit" class="button primary" style="width: 100%;">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL NOVA CATEGORIA -->
+    <div id="modalNovaCategoria" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="fecharModalCategoria()">&times;</span>
+            <h2>Nova Categoria</h2>
+            <form action="/categorias/nova_transacao" method="post">
+                <div class="form-group">
+                    <label>Nome da Categoria</label>
+                    <input type="text" name="nome" required>
                 </div>
+                <button type="submit" class="button primary" style="width: 100%;">Criar Categoria</button>
             </form>
         </div>
     </div>
@@ -215,38 +258,97 @@
     </style>
 
     <script>
-        const modal = document.getElementById('editModal');
-        const editForm = document.getElementById('editForm');
+        var modal = document.getElementById("editModal");
+        var span = document.getElementsByClassName("close")[0];
 
-        function editarTransacao(transactionStr) {
-            try {
-                const dados = JSON.parse(transactionStr);
-                
-                document.getElementById('edit_id').value = dados.id;
-                document.getElementById('edit_descricao').value = dados.descricao;
-                document.getElementById('edit_valor').value = dados.valor;
-                document.getElementById('edit_data').value = dados.data.split('T')[0];
-                document.getElementById('edit_categoria').value = dados.categoria_id;
-                document.getElementById('edit_tipo').value = dados.tipo.toLowerCase();
-                
-                editForm.action = `/transacoes/edit/${dados.id}`;
-                modal.style.display = 'block';
-            } catch (error) {
-                console.error('Erro ao editar transação:', error);
-                alert('Erro ao carregar os dados da transação');
+        function editarTransacao(transacaoJson) {
+            // O Jinja converte ' para " no JSON, mas às vezes precisamos garantir
+            var t = JSON.parse(transacaoJson);
+            
+            document.getElementById('edit_id').value = t.id;
+            document.getElementById('edit_descricao').value = t.descricao;
+            document.getElementById('edit_valor').value = t.valor;
+            document.getElementById('edit_categoria').value = t.categoria_id;
+            document.getElementById('edit_tipo').value = t.tipo;
+
+            // CORREÇÃO DEFINITIVA: Usar o campo data_str que criámos no Python
+            if (t.data_str) {
+                document.getElementById('edit_data').value = t.data_str;
+            } else {
+                // Fallback caso algo falhe (tenta pegar os primeiros 10 chars da string antiga)
+                console.log("Usando fallback de data");
+                var dataCrua = String(t.data); 
+                document.getElementById('edit_data').value = dataCrua.substring(0, 10);
             }
+
+            modal.style.display = "block";
         }
 
-        function closeModal() {
-            modal.style.display = 'none';
-            editForm.reset();
+        span.onclick = function() {
+            modal.style.display = "none";
         }
 
         window.onclick = function(event) {
-            if (event.target == modal) closeModal();
+            var editModal = document.getElementById('editModal');
+            var catModal = document.getElementById('modalNovaCategoria');
+            
+            if (event.target == editModal) {
+                editModal.style.display = "none";
+            }
+            if (event.target == catModal) {
+                catModal.style.display = "none";
+            }
         }
 
-        document.querySelector('.close').onclick = closeModal;
+        // --- Lógica do Modal de Nova Categoria ---
+        function abrirModalCategoria() {
+            document.getElementById('modalNovaCategoria').style.display = 'block';
+        }
+
+        function fecharModalCategoria() {
+            document.getElementById('modalNovaCategoria').style.display = 'none';
+        }
+    </script>
+
+    <!-- SCRIPT DO GRÁFICO (Adicione no final, antes de </body>) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Gráfico de Barras da Semana
+        const ctxSemana = document.getElementById('semanaChart').getContext('2d');
+        
+        // O JSON.parse resolve os sublinhados vermelhos do editor
+        const labelsSemana = JSON.parse('{{ dias_labels|tojson|safe }}');
+        const dataSemana = JSON.parse('{{ gastos_valores|tojson|safe }}');
+
+        new Chart(ctxSemana, {
+            type: 'bar',
+            data: {
+                labels: labelsSemana,
+                datasets: [{
+                    label: 'Despesas Diárias (€)',
+                    data: dataSemana,
+                    backgroundColor: '#4361ee',
+                    borderRadius: 6,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f0f0f0' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
     </script>
 </body>
 </html>

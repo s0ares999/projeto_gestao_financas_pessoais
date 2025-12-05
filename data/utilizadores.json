@@ -5,5 +5,12 @@
         "email": "pedro_mdsoares@hotmail.com",
         "password": "Pedro123",
         "perfil": "normal"
+    },
+    {
+        "id": "c0ce828b-3aac-4412-a213-fc8ac193b999",
+        "nome": "Joana Alves",
+        "email": "joana@gmail.com",
+        "password": "1234",
+        "perfil": "normal"
     }
 ]

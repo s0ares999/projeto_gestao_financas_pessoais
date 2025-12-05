@@ -1,0 +1,62 @@
+[
+    {
+        "nome": "Netflix",
+        "icon": "fab fa-netflix",
+        "grupo": "Streaming & TV"
+    },
+    {
+        "nome": "Prime Video",
+        "icon": "fab fa-amazon",
+        "grupo": "Streaming & TV"
+    },
+    {
+        "nome": "Disney+",
+        "icon": "fab fa-fort-awesome",
+        "grupo": "Streaming & TV"
+    },
+    {
+        "nome": "Spotify",
+        "icon": "fab fa-spotify",
+        "grupo": "Streaming & TV"
+    },
+    {
+        "nome": "VS Code Copilot",
+        "icon": "fab fa-github",
+        "grupo": "Software & Trabalho"
+    },
+    {
+        "nome": "Adobe Lightroom",
+        "icon": "fas fa-camera-retro",
+        "grupo": "Software & Trabalho"
+    },
+    {
+        "nome": "Ginasio",
+        "icon": "fas fa-dumbbell",
+        "grupo": "Casa & Pessoal"
+    },
+    {
+        "nome": "Renda da Casa",
+        "icon": "fas fa-home",
+        "grupo": "Casa & Pessoal"
+    },
+    {
+        "nome": "Telemovel",
+        "icon": "fas fa-mobile-alt",
+        "grupo": "Casa & Pessoal"
+    },
+    {
+        "nome": "Internet",
+        "icon": "fas fa-wifi",
+        "grupo": "Casa & Pessoal"
+    },
+    {
+        "nome": "HBO Max",
+        "icon": "fas fa-tv",
+        "grupo": "Streaming & TV"
+    },
+    {
+        "nome": "iCloud+",
+        "icon": "fas fa-cloud",
+        "grupo": "Streaming & TV"
+    }
+]

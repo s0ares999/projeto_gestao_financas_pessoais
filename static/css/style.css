@@ -573,6 +573,131 @@ input:focus, select:focus {
     box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
 }
 
+/* --- Estilos da Página de Subscrições --- */
+
+/* Lista Lateral */
+.subs-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+}
+
+.sub-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.sub-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sub-icon {
+    width: 35px;
+    height: 35px;
+    background: #f0f2f5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+.delete-icon {
+    color: #ccc;
+    margin-left: 10px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.delete-icon:hover {
+    color: var(--danger);
+}
+
+/* Calendário */
+.calendar-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    text-transform: capitalize;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: bold;
+    color: #666;
+    padding-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.day {
+    aspect-ratio: 1; /* Mantém o quadrado */
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 5px;
+    position: relative;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.day:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    z-index: 2;
+    border-color: var(--primary);
+}
+
+.day.empty {
+    background: transparent;
+    border: none;
+}
+
+.day-number {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: #333;
+    position: absolute;
+    top: 5px;
+    left: 8px;
+}
+
+.day-subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding-top: 15px; /* Espaço para o número */
+}
+
+.sub-dot {
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    cursor: help;
+}
+
+/* Cores diferentes para variar */
+.sub-dot:nth-child(2n) { background-color: #7209b7; }
+.sub-dot:nth-child(3n) { background-color: #f72585; }
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .navbar {

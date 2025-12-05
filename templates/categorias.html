@@ -18,6 +18,9 @@
             <a href="/transacoes" class="nav-item">
                 <i class="fas fa-exchange-alt"></i> Transações
             </a>
+            <a href="/subscricoes" class="nav-item">
+                <i class="fas fa-calendar-check"></i> Subscrições
+            </a>
             <a href="/categorias" class="nav-item active">
                 <i class="fas fa-tags"></i> Categorias
             </a>
@@ -36,10 +39,10 @@
             <div class="card-header" style="margin-bottom: 1.5rem; border-bottom: 1px solid #eee; padding-bottom: 1rem;">
                 <h2><i class="fas fa-plus-circle" style="color: var(--primary);"></i> Nova Categoria</h2>
             </div>
-            <form method="post">
-                <div class="form-group">
-                    <label for="nome">Nome da Categoria</label>
-                    <input type="text" id="nome" name="nome" placeholder="Ex: Investimentos" required>
+            <form method="post" style="display: flex; gap: 1rem; align-items: flex-end;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Nome da Categoria</label>
+                    <input type="text" name="nome" required>
                 </div>
                 <button type="submit" class="button primary" style="width: 100%;">
                     <i class="fas fa-save"></i> Adicionar Categoria

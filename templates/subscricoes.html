@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Subscrições - Gestor Financeiro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Adicionar marcas famosas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/brands.min.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-brand">
+            <h1>Gestor de Finanças</h1>
+        </div>
+        <nav class="navbar-menu">
+            <a href="/dashboard" class="nav-item"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="/transacoes" class="nav-item"><i class="fas fa-exchange-alt"></i> Transações</a>
+            <a href="/subscricoes" class="nav-item active"><i class="fas fa-calendar-check"></i> Subscrições</a>
+            <a href="/relatorios" class="nav-item"><i class="fas fa-file-alt"></i> Relatórios</a>
+            <a href="/logout" class="nav-item logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </header>
+
+    <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr;">
+        
+        <!-- Coluna da Esquerda: Formulário e Lista -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            
+            <!-- Card Total -->
+            <div class="card" style="background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%); color: white;">
+                <h3>Custo Mensal Fixo</h3>
+                <p style="font-size: 2rem; font-weight: bold; margin-top: 0.5rem;">{{ format_euro(total_mensal) }}</p>
+            </div>
+
+            <!-- Formulário Principal -->
+            <div class="card">
+                <h3>Nova Subscrição</h3>
+                <form method="post" style="margin-top: 1rem;">
+                    <div class="form-group">
+                        <label>Nome</label>
+                        <input type="text" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor (€)</label>
+                        <input type="number" name="valor" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dia do Pagamento (1-31)</label>
+                        <input type="number" name="dia" min="1" max="31" required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <label style="margin-bottom: 0;">Serviço</label>
+                            <button type="button" onclick="abrirModalServico()" style="background: none; border: none; color: var(--primary); cursor: pointer; font-size: 0.8rem; font-weight: bold;">
+                                <i class="fas fa-plus"></i> Novo Serviço
+                            </button>
+                        </div>
+                        
+                        <select name="icon" required>
+                            <option value="" disabled selected>Selecione o serviço...</option>
+                            
+                            {% for grupo, lista_servicos in servicos_por_grupo.items() %}
+                                <optgroup label="{{ grupo }}">
+                                    {% for s in lista_servicos %}
+                                        <option value="{{ s['icon'] }}">{{ s['nome'] }}</option>
+                                    {% endfor %}
+                                </optgroup>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="button primary" style="width: 100%;">Adicionar Subscrição</button>
+                </form>
+            </div>
+
+            <!-- Lista Rápida -->
+            <div class="card">
+                <h3>As tuas Subscrições</h3>
+                <ul class="subs-list">
+                    {% for sub in subscricoes|sort(attribute='dia') %}
+                    <li class="sub-item">
+                        <div class="sub-info">
+                            <i class="{{ sub['icon'] }} sub-icon"></i>
+                            <div>
+                                <strong>{{ sub['nome'] }}</strong>
+                                <span style="font-size: 0.8rem; color: #666; display: block;">Dia {{ sub['dia'] }}</span>
+                            </div>
+                        </div>
+                        <div class="sub-actions" style="display: flex; align-items: center; gap: 10px;">
+                            <span style="font-weight: bold; margin-right: 5px;">{{ format_euro(sub['valor']) }}</span>
+                            
+                            <!-- BOTÃO EDITAR CORRIGIDO -->
+                            <button 
+                                type="button"
+                                class="edit-btn"
+                                data-sub='{{ sub|tojson|safe }}'
+                                onclick="abrirModalEditar(this.dataset.sub)"
+                                style="background: none; border: none; cursor: pointer; color: #aaa; transition: color 0.2s;">
+                                <i class="fas fa-edit"></i>
+                            </button>
+
+                            <!-- BOTÃO APAGAR -->
+                            <a href="/subscricoes/delete/{{ sub['id'] }}" 
+                               class="delete-icon"
+                               onclick="return confirm('Tem a certeza?')">
+                                <i class="fas fa-times"></i>
+                            </a>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Coluna da Direita: Calendário -->
+        <div class="card">
+            <div class="calendar-header">
+                <h2><i class="far fa-calendar-alt"></i> {{ mes }} {{ ano }}</h2>
+            </div>
+            
+            <div class="calendar-grid">
+                <!-- Dias da Semana -->
+                <div class="weekday">Seg</div>
+                <div class="weekday">Ter</div>
+                <div class="weekday">Qua</div>
+                <div class="weekday">Qui</div>
+                <div class="weekday">Sex</div>
+                <div class="weekday">Sáb</div>
+                <div class="weekday">Dom</div>
+
+                <!-- Dias do Mês -->
+                {% for semana in calendario %}
+                    {% for dia in semana %}
+                        {% if dia == 0 %}
+                            <div class="day empty"></div>
+                        {% else %}
+                            <div class="day">
+                                <span class="day-number">{{ dia }}</span>
+                                
+                                <!-- Ícones das subscrições deste dia -->
+                                {% if dia in subs_por_dia %}
+                                    <div class="day-subs">
+                                        {% for sub in subs_por_dia[dia] %}
+                                        <div class="sub-dot" title="{{ sub['nome'] }} - {{ format_euro(sub['valor']) }}">
+                                            <i class="{{ sub['icon'] }}"></i>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Novo Serviço -->
+    <div id="modalServico" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="fecharModalServico()">&times;</span>
+            <h2>Adicionar Novo Serviço</h2>
+            <form action="/servicos/novo" method="post">
+                <div class="form-group">
+                    <label>Nome do Serviço</label>
+                    <!-- REMOVIDO: placeholder="Ex: HBO Max" -->
+                    <input type="text" name="novo_servico_nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Grupo</label>
+                    <select name="novo_servico_grupo">
+                        <option value="Streaming & TV">Streaming & TV</option>
+                        <option value="Software & Trabalho">Software & Trabalho</option>
+                        <option value="Casa & Pessoal">Casa & Pessoal</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Ícone (FontAwesome)</label>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 5px;">
+                        <!-- Opções de ícones comuns -->
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-star" checked>
+                            <i class="fas fa-star"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-tv">
+                            <i class="fas fa-tv"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-gamepad">
+                            <i class="fas fa-gamepad"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-music">
+                            <i class="fas fa-music"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-bolt">
+                            <i class="fas fa-bolt"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-cloud">
+                            <i class="fas fa-cloud"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-car">
+                            <i class="fas fa-car"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-shopping-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-graduation-cap">
+                            <i class="fas fa-graduation-cap"></i>
+                        </label>
+                        <label class="icon-option">
+                            <input type="radio" name="novo_servico_icon" value="fas fa-heart">
+                            <i class="fas fa-heart"></i>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="button primary" style="width: 100%;">Criar Serviço</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDITAR SUBSCRICAO -->
+    <div id="modalEditarSub" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="fecharModalEditar()">&times;</span>
+            <h2>Editar Subscrição</h2>
+            <form action="/subscricoes/edit" method="post">
+                <input type="hidden" id="edit_id" name="id">
+                
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" id="edit_nome" name="nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" id="edit_valor" name="valor" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Dia do Pagamento</label>
+                    <input type="number" id="edit_dia" name="dia" min="1" max="31" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Serviço</label>
+                    <select id="edit_icon" name="icon" required>
+                        {% for grupo, lista_servicos in servicos_por_grupo.items() %}
+                            <optgroup label="{{ grupo }}">
+                                {% for s in lista_servicos %}
+                                    <option value="{{ s['icon'] }}">{{ s['nome'] }}</option>
+                                {% endfor %}
+                            </optgroup>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="button primary" style="width: 100%;">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Lógica do Modal de Edição ---
+        function abrirModalEditar(subJson) {
+            try {
+                // Agora o JSON vem limpo do atributo data-sub
+                var sub = JSON.parse(subJson);
+                
+                // Preencher os campos
+                document.getElementById('edit_id').value = sub.id;
+                document.getElementById('edit_nome').value = sub.nome;
+                document.getElementById('edit_valor').value = sub.valor;
+                document.getElementById('edit_dia').value = sub.dia;
+                
+                // Selecionar o ícone correto no dropdown
+                var selectIcon = document.getElementById('edit_icon');
+                if(selectIcon) {
+                    selectIcon.value = sub.icon;
+                }
+
+                document.getElementById('modalEditarSub').style.display = 'block';
+            } catch (e) {
+                console.error("Erro ao abrir modal:", e);
+                alert("Erro ao carregar dados da subscrição.");
+            }
+        }
+
+        function fecharModalEditar() {
+            document.getElementById('modalEditarSub').style.display = 'none';
+        }
+
+        // --- Lógica do Modal Novo Serviço (Mantém a existente) ---
+        function abrirModalServico() {
+            document.getElementById('modalServico').style.display = 'block';
+        }
+        function fecharModalServico() {
+            document.getElementById('modalServico').style.display = 'none';
+        }
+        
+        // Fechar ao clicar fora (Gerir ambos os modais)
+        window.onclick = function(event) {
+            var modalServico = document.getElementById('modalServico');
+            var modalEditar = document.getElementById('modalEditarSub');
+            
+            if (event.target == modalServico) {
+                modalServico.style.display = "none";
+            }
+            if (event.target == modalEditar) {
+                modalEditar.style.display = "none";
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Estilos da Página de Subscrições (ATUALIZADO) --- */
+
+        /* Lista Lateral */
+        .subs-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .sub-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0; /* Mais espaço vertical */
+            border-bottom: 1px solid #eee;
+        }
+
+        .sub-info {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Mais espaço entre ícone e texto */
+        }
+
+        .sub-icon {
+            width: 45px;  /* Maior */
+            height: 45px; /* Maior */
+            background: #eef2ff; /* Fundo azul muito claro */
+            border-radius: 12px; /* Canto arredondado suave em vez de círculo perfeito */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.4rem; /* Ícone maior */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .delete-icon {
+            color: #ccc;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 5px;
+        }
+
+        .delete-icon:hover {
+            color: var(--danger);
+            background-color: #fff0f3;
+            border-radius: 50%;
+        }
+
+        /* Calendário */
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-transform: capitalize;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: bold;
+            color: #888;
+            padding-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .day {
+            aspect-ratio: 1;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 5px;
+            position: relative;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .day:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.15);
+            z-index: 2;
+        }
+
+        .day.empty {
+            background: transparent;
+            border: none;
+        }
+
+        .day-number {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #aaa;
+            position: absolute;
+            top: 8px;
+            left: 10px;
+        }
+
+        .day-subs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding-top: 20px;
+        }
+
+        /* Ícones no Calendário */
+        .sub-dot {
+            width: 32px;  /* Aumentado */
+            height: 32px; /* Aumentado */
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%; /* Mantém redondo no calendário */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem; /* Ícone maior */
+            cursor: pointer;
+            position: relative; /* Necessário para o tooltip */
+            transition: transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sub-dot:hover {
+            transform: scale(1.15);
+            z-index: 10;
+        }
+
+        /* Cores variadas para os ícones do calendário */
+        .sub-dot:nth-child(2n) { background-color: #7209b7; }
+        .sub-dot:nth-child(3n) { background-color: #f72585; }
+        .sub-dot:nth-child(4n) { background-color: #4cc9f0; }
+
+        /* --- Tooltip Personalizado (Animação Fluida) --- */
+        .sub-dot::after {
+            content: attr(title); /* Pega o texto do atributo title */
+            position: absolute;
+            bottom: 120%; /* Fica acima do ícone */
+            left: 50%;
+            transform: translateX(-50%) scale(0.8);
+            background-color: #333;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efeito "pop" rápido */
+            pointer-events: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        /* Triângulo do Tooltip */
+        .sub-dot::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
+        }
+
+        .sub-dot:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+            bottom: 135%; /* Sobe ligeiramente */
+        }
+
+        .sub-dot:hover::before {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) scale(1);
+            bottom: 115%;
+        }
+
+        /* Estilo simples para seleção de ícones */
+        .icon-option input {
+            display: none;
+        }
+        .icon-option i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #f0f2f5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        .icon-option input:checked + i {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</body>
+</html>
