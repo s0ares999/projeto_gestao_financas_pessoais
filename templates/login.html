@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 </head>
-<body>
+<body class="auth-body">
     <div class="auth-container">
         <div class="auth-card">
             <div class="auth-header">
@@ -17,6 +17,12 @@
                 <h2>Bem-vindo</h2>
                 <p>Insira as suas credenciais para entrar</p>
             </div>
+            
+            {% if error %}
+            <div style="background-color: rgba(231, 29, 54, 0.1); color: var(--danger); padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid var(--danger);">
+                <i class="fas fa-exclamation-circle"></i> {{ error }}
+            </div>
+            {% endif %}
             
             <!-- Note que a action é /login e NÃO tem campo de Nome -->
             <form action="/login" method="POST" class="auth-form">

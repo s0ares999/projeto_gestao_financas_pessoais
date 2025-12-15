@@ -70,5 +70,23 @@
         "dia": 31,
         "icon": "fas fa-dumbbell",
         "categoria_id": "cat_subs_auto"
+    },
+    {
+        "id": "s1765807338",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "nome": "Netflix",
+        "valor": 12.0,
+        "dia": 15,
+        "icon": "fab fa-netflix",
+        "categoria_id": "cat_subs_auto"
+    },
+    {
+        "id": "s1765807682",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "nome": "Disney+",
+        "valor": 15.0,
+        "dia": 15,
+        "icon": "fab fa-fort-awesome",
+        "categoria_id": "cat_subs_auto"
     }
 ]

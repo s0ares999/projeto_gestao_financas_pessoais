@@ -9,9 +9,9 @@
 </head>
 <body>
     <header class="navbar">
-        <div class="navbar-brand">
+        <a href="/dashboard" class="navbar-brand" style="text-decoration: none;">
             <h1>Gestor de Finanças</h1>
-        </div>
+        </a>
         <nav class="navbar-menu">
             <a href="/dashboard" class="nav-item active">
                 <i class="fas fa-chart-line"></i> Dashboard
@@ -39,10 +39,10 @@
 
     <!-- Mensagem de Boas-vindas -->
     <div style="margin-bottom: 2rem;">
-        <h2 style="color: var(--primary); font-size: 1.8rem;">
-            Bem-vindo, <span style="font-weight: 800;">{{ session['nome'] }}</span>! 👋
+        <h2 class="dashboard-welcome">
+            Bem-vindo, <span>{{ session['nome'] }}</span>! 👋
         </h2>
-        <p style="color: #666;">Aqui está o resumo da sua atividade financeira.</p>
+        <p class="dashboard-subtitle">Aqui está o resumo da sua atividade financeira.</p>
     </div>
 
     <div class="dashboard-grid">

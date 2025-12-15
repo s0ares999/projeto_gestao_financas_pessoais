@@ -12,5 +12,19 @@
         "email": "joana@gmail.com",
         "password": "1234",
         "perfil": "normal"
+    },
+    {
+        "id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "nome": "Andre",
+        "email": "andre@gmail.com",
+        "password": "123456",
+        "perfil": "normal"
+    },
+    {
+        "id": "7f7926d6-e22d-44e8-ae4c-f499e0062bc7",
+        "nome": "Joao",
+        "email": "joao@gmail.com",
+        "password": "123456",
+        "perfil": "normal"
     }
 ]

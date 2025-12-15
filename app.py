@@ -148,7 +148,10 @@ def login():
                 session["nome"] = u["nome"]  # <--- ADICIONE ESTA LINHA
                 return redirect("/dashboard")
                 
-        # ... código de erro ...
+        # Se o loop terminar sem encontrar o utilizador
+        error = "Email ou palavra-passe incorretos."
+        return render_template("login.html", error=error)
+    
     return render_template("login.html")
 
 @app.route("/logout")

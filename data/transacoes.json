@@ -106,5 +106,77 @@
         "data": "2025-12-05",
         "categoria_id": "cat_subs_auto",
         "tipo": "despesa"
+    },
+    {
+        "id": "auto_1765551701_9",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Copilot",
+        "valor": 8.67,
+        "data": "2025-12-09",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa"
+    },
+    {
+        "id": "auto_1765551701_8",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Renda Casa",
+        "valor": 165.0,
+        "data": "2025-12-08",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa"
+    },
+    {
+        "id": "auto_1765551701_8",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Internet",
+        "valor": 7.59,
+        "data": "2025-12-08",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa"
+    },
+    {
+        "id": "t1765807295",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "descricao": "Compras supermercado",
+        "valor": 20.0,
+        "data": "2025-12-15",
+        "categoria_id": "c1",
+        "tipo": "despesa"
+    },
+    {
+        "id": "t1765807318",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "descricao": "Salario",
+        "valor": 800.0,
+        "data": "2025-12-13",
+        "categoria_id": "c6",
+        "tipo": "receita"
+    },
+    {
+        "id": "auto_1765807362_15",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "descricao": "Netflix",
+        "valor": 12.0,
+        "data": "2025-12-15",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa"
+    },
+    {
+        "id": "t1765807648",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Gasolina",
+        "valor": 35.0,
+        "data": "2025-12-15",
+        "categoria_id": "c2",
+        "tipo": "despesa"
+    },
+    {
+        "id": "auto_1765807687_15",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "descricao": "Disney+",
+        "valor": 15.0,
+        "data": "2025-12-15",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa"
     }
 ]
