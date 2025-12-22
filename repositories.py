@@ -1,3 +1,5 @@
+"""Repositórios responsáveis por persistir entidades em ficheiros JSON."""
+
 import json
 from pathlib import Path
 from typing import List, Optional
@@ -5,6 +7,7 @@ from models import Utilizador, Categoria, Transacao, Subscricao, Servico
 
 
 class JSONRepository:
+    """Repositório base que lê/escreve listas de dicionários em ficheiros JSON."""
     def __init__(self, file_path: str):
         self.file_path = Path(file_path)
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -24,6 +27,7 @@ class JSONRepository:
 
 
 class UserRepository(JSONRepository):
+    """Persistência de utilizadores (criar, listar, localizar por credenciais)."""
     def all(self) -> List[Utilizador]:
         return [Utilizador.from_dict(u) for u in self._read()]
 
@@ -46,6 +50,7 @@ class UserRepository(JSONRepository):
 
 
 class CategoriaRepository(JSONRepository):
+    """Persistência de categorias, com apoio a criação, remoção e upsert."""
     def all(self) -> List[Categoria]:
         return [Categoria.from_dict(c) for c in self._read()]
 
@@ -84,6 +89,7 @@ class CategoriaRepository(JSONRepository):
 
 
 class TransacaoRepository(JSONRepository):
+    """Persistência de transações financeiras (CRUD e filtros por utilizador)."""
     def all(self) -> List[Transacao]:
         return [Transacao.from_dict(t) for t in self._read()]
 
@@ -112,6 +118,7 @@ class TransacaoRepository(JSONRepository):
 
 
 class SubscricaoRepository(JSONRepository):
+    """Persistência de subscrições recorrentes (CRUD e filtro por utilizador)."""
     def all(self) -> List[Subscricao]:
         return [Subscricao.from_dict(s) for s in self._read()]
 
@@ -140,6 +147,7 @@ class SubscricaoRepository(JSONRepository):
 
 
 class ServicoRepository(JSONRepository):
+    """Persistência do catálogo de serviços (usado como sugestões de subscrições)."""
     def all(self) -> List[Servico]:
         return [Servico.from_dict(s) for s in self._read()]
 

@@ -1,3 +1,5 @@
+"""Aplicação Flask para gestão de finanças pessoais (rotas e integração de serviços)."""
+
 from flask import Flask, render_template, request, redirect, session
 from datetime import datetime, timedelta
 
@@ -39,12 +41,14 @@ dashboard_service = DashboardService(trans_service, categoria_service)
 
 @app.route("/")
 def index():
+    """Página inicial com acesso a login/registro."""
     return render_template("index.html")
 
 # -------------------- Registro/Login -------------------- #
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
+    """Registo de novo utilizador e criação de sessão."""
     if request.method == "POST":
         nome = request.form["nome"]
         email = request.form["email"]
@@ -58,6 +62,7 @@ def register():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    """Autenticação de utilizador existente; cria sessão em caso de sucesso."""
     if request.method == "POST":
         email = request.form["email"]
         password = request.form["password"]
@@ -74,6 +79,7 @@ def login():
 
 @app.route("/logout")
 def logout():
+    """Limpa sessão atual e retorna à página inicial."""
     session.clear()
     return redirect("/")
 
@@ -85,6 +91,7 @@ def format_euro(value):
 
 @app.route("/dashboard")
 def dashboard():
+    """Painel principal com saldo, totais e últimas transações do utilizador."""
     if "user_id" not in session:
         return redirect("/login")
     user_id = session["user_id"]
@@ -119,6 +126,7 @@ def dashboard():
 # -------------------- Transações (Com Validação) -------------------- #
 @app.route("/transacoes", methods=["GET", "POST"])
 def transacoes():
+    """Lista, cria e exibe análises de transações do utilizador autenticado."""
     if "user_id" not in session:
         return redirect("/login")
     categorias = categoria_service.listar()
@@ -150,6 +158,7 @@ def transacoes():
 
 @app.route("/transacoes/edit", methods=["POST"])
 def edit_transacao():
+    """Edita uma transação existente."""
     if "user_id" not in session:
         return redirect("/login")
     trans_service.editar(
@@ -164,6 +173,7 @@ def edit_transacao():
 
 @app.route("/transacoes/delete/<id>")
 def delete_transacao(id):
+    """Remove uma transação pelo identificador."""
     if "user_id" not in session:
         return redirect("/login")
     trans_service.eliminar(id)
@@ -172,6 +182,7 @@ def delete_transacao(id):
 # -------------------- Relatórios (Com Filtro de Data) -------------------- #
 @app.route("/relatorios", methods=["GET", "POST"])
 def relatorios():
+    """Gera relatórios com filtro de datas, totais e percentuais por categoria."""
     if "user_id" not in session:
         return redirect("/login")
     transacoes_usuario = transacao_repo.list_by_user(session["user_id"])
@@ -221,6 +232,7 @@ def relatorios():
 # -------------------- Gestão de Categorias (CRUD) -------------------- #
 @app.route("/categorias", methods=["GET", "POST"])
 def gerir_categorias():
+    """CRUD de categorias (acesso restrito a administradores)."""
     if "user_id" not in session or session.get("perfil") != "administrador":
         return redirect("/dashboard")
     categorias = categoria_service.listar()
@@ -233,6 +245,7 @@ def gerir_categorias():
 
 @app.route("/categorias/delete/<id>")
 def delete_categoria(id):
+    """Exclui uma categoria existente (admin)."""
     if "user_id" not in session or session.get("perfil") != "administrador":
         return redirect("/dashboard")
     categoria_service.eliminar(id)
@@ -240,6 +253,7 @@ def delete_categoria(id):
 
 @app.route("/categorias/nova_transacao", methods=["POST"])
 def nova_categoria_transacao():
+    """Cria categoria a partir do formulário de transação."""
     if "user_id" not in session:
         return redirect("/login")
     nome = request.form["nome"]
@@ -249,6 +263,7 @@ def nova_categoria_transacao():
 # -------------------- Subscrições -------------------- #
 @app.route("/subscricoes", methods=["GET", "POST"])
 def subscricoes():
+    """Gestão de subscrições e calendário mensal."""
     if "user_id" not in session:
         return redirect("/login")
     servicos_por_grupo = {k: [s.to_dict() for s in v] for k, v in servico_service.listar_agrupado().items()}
@@ -283,6 +298,7 @@ def subscricoes():
 # --- NOVA ROTA: Adicionar Serviço ---
 @app.route("/servicos/novo", methods=["POST"])
 def novo_servico():
+    """Cria um novo serviço (nome, ícone, grupo) para sugestões em subscrições."""
     if "user_id" not in session:
         return redirect("/login")
     servico_service.criar(
@@ -294,6 +310,7 @@ def novo_servico():
 
 @app.route("/subscricoes/delete/<id>")
 def delete_subscricao(id):
+    """Remove uma subscrição existente."""
     if "user_id" not in session:
         return redirect("/login")
     sub_service.eliminar(id)
@@ -301,6 +318,7 @@ def delete_subscricao(id):
 
 @app.route("/subscricoes/edit", methods=["POST"])
 def edit_subscricao():
+    """Edita uma subscrição existente."""
     if "user_id" not in session:
         return redirect("/login")
     sub_service.editar(

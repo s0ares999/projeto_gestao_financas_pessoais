@@ -1,3 +1,5 @@
+"""Camada de serviços com regras de negócio e orquestração de repositórios."""
+
 from __future__ import annotations
 from datetime import datetime, timedelta
 import calendar
@@ -14,6 +16,7 @@ from repositories import (
 
 
 class AuthService:
+    """Serviço de autenticação: registo e login de utilizadores."""
     def __init__(self, user_repo: UserRepository):
         self.user_repo = user_repo
 
@@ -27,6 +30,7 @@ class AuthService:
 
 
 class CategoriaService:
+    """Gestão de categorias e salvaguarda da categoria automática de subscrições."""
     def __init__(self, categoria_repo: CategoriaRepository):
         self.categoria_repo = categoria_repo
 
@@ -54,6 +58,7 @@ class CategoriaService:
 
 
 class ServicoService:
+    """Gestão do catálogo de serviços (nomes, ícones e grupos)."""
     def __init__(self, servico_repo: ServicoRepository):
         self.servico_repo = servico_repo
 
@@ -73,6 +78,7 @@ class ServicoService:
 
 
 class TransactionService:
+    """Regras de negócio para transações (CRUD, totais, gráficos e agrupamentos)."""
     def __init__(self, trans_repo: TransacaoRepository, categoria_service: CategoriaService):
         self.trans_repo = trans_repo
         self.categoria_service = categoria_service
@@ -169,6 +175,7 @@ class TransactionService:
 
 
 class SubscricaoService:
+    """Automação de subscrições: CRUD, lançamentos recorrentes e calendário."""
     def __init__(self, sub_repo: SubscricaoRepository, trans_repo: TransacaoRepository, categoria_service: CategoriaService):
         self.sub_repo = sub_repo
         self.trans_repo = trans_repo
@@ -262,6 +269,7 @@ class SubscricaoService:
 
 
 class DashboardService:
+    """Agregação de dados para o dashboard (saldo, receitas, despesas e gráficos)."""
     def __init__(self, trans_service: TransactionService, categoria_service: CategoriaService):
         self.trans_service = trans_service
         self.categoria_service = categoria_service

@@ -1,3 +1,5 @@
+"""Modelos de domínio (dataclasses) usados na aplicação de finanças pessoais."""
+
 import uuid
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
@@ -13,6 +15,7 @@ def _ensure_str_date(data):
 
 @dataclass
 class Utilizador:
+    """Representa um utilizador do sistema com perfil, email e credenciais simples."""
     nome: str
     email: str
     password: str
@@ -35,6 +38,7 @@ class Utilizador:
 
 @dataclass
 class Categoria:
+    """Categoria de classificação de transações ou subscrições."""
     nome: str
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
 
@@ -48,6 +52,7 @@ class Categoria:
 
 @dataclass
 class Transacao:
+    """Movimentação financeira (receita ou despesa) associada a uma categoria e utilizador."""
     descricao: str
     valor: float
     data: str | datetime
@@ -76,6 +81,7 @@ class Transacao:
 
 @dataclass
 class Subscricao:
+    """Compromisso recorrente (ex.: internet, streaming) que gera lançamentos automáticos."""
     nome: str
     valor: float
     dia: int
@@ -102,6 +108,7 @@ class Subscricao:
 
 @dataclass
 class Servico:
+    """Catálogo de serviços/ícones usados para facilitar o cadastro de subscrições."""
     nome: str
     icon: str
     grupo: str = "Outros"
