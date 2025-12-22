@@ -1,182 +1,218 @@
 [
     {
-        "id": "t1764632264",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Salario Novembro",
         "valor": 547.94,
         "data": "2025-11-27",
         "categoria_id": "c6",
-        "tipo": "receita"
+        "tipo": "receita",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764632264"
     },
     {
-        "id": "t1764632281",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Gasolina",
         "valor": 28.98,
         "data": "2025-11-28",
         "categoria_id": "c2",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764632281"
     },
     {
-        "id": "t1764632302",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Gasolina",
         "valor": 25.5,
         "data": "2025-11-29",
         "categoria_id": "c2",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764632302"
     },
     {
-        "id": "t1764632444",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Prendas Natal",
         "valor": 44.85,
         "data": "2025-11-29",
         "categoria_id": "c3",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764632444"
     },
     {
-        "id": "auto_1764637271_1",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Telemovel 2 Cart\u00f5es",
         "valor": 12.0,
         "data": "2025-12-01",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1764637271_1"
     },
     {
-        "id": "t1764637453",
-        "user_id": "c0ce828b-3aac-4412-a213-fc8ac193b999",
         "descricao": "Pao",
         "valor": 0.3,
         "data": "2025-12-01",
         "categoria_id": "c1",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "c0ce828b-3aac-4412-a213-fc8ac193b999",
+        "id": "t1764637453"
     },
     {
-        "id": "t1764637469",
-        "user_id": "c0ce828b-3aac-4412-a213-fc8ac193b999",
         "descricao": "Troquinhos",
         "valor": 1.65,
         "data": "2025-12-01",
         "categoria_id": "c6",
-        "tipo": "receita"
+        "tipo": "receita",
+        "user_id": "c0ce828b-3aac-4412-a213-fc8ac193b999",
+        "id": "t1764637469"
     },
     {
-        "id": "auto_1764637860_1",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Elements Gym",
         "valor": 13.98,
         "data": "2025-12-01",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1764637860_1"
     },
     {
-        "id": "t1764637913",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Powerline Tp-link",
         "valor": 65.99,
         "data": "2025-11-30",
         "categoria_id": "c3",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764637913"
     },
     {
-        "id": "t1764639749",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Almo\u00e7o In&Out",
         "valor": 20.8,
         "data": "2025-11-28",
         "categoria_id": "c1",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764639749"
     },
     {
-        "id": "t1764639821",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Gasolina",
         "valor": 20.0,
         "data": "2025-12-01",
         "categoria_id": "c2",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1764639821"
     },
     {
-        "id": "auto_1764942075_5",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Adobe Lightroom",
         "valor": 14.98,
         "data": "2025-12-05",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1764942075_5"
     },
     {
-        "id": "auto_1765551701_9",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Copilot",
         "valor": 8.67,
         "data": "2025-12-09",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765551701_9"
     },
     {
-        "id": "auto_1765551701_8",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Renda Casa",
         "valor": 165.0,
         "data": "2025-12-08",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765551701_8"
     },
     {
-        "id": "auto_1765551701_8",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Internet",
         "valor": 7.59,
         "data": "2025-12-08",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765551701_8"
     },
     {
-        "id": "t1765807295",
-        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
         "descricao": "Compras supermercado",
         "valor": 20.0,
         "data": "2025-12-15",
         "categoria_id": "c1",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "id": "t1765807295"
     },
     {
-        "id": "t1765807318",
-        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
         "descricao": "Salario",
         "valor": 800.0,
         "data": "2025-12-13",
         "categoria_id": "c6",
-        "tipo": "receita"
+        "tipo": "receita",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "id": "t1765807318"
     },
     {
-        "id": "auto_1765807362_15",
-        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
         "descricao": "Netflix",
         "valor": 12.0,
         "data": "2025-12-15",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "id": "auto_1765807362_15"
     },
     {
-        "id": "t1765807648",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Gasolina",
         "valor": 35.0,
         "data": "2025-12-15",
         "categoria_id": "c2",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1765807648"
     },
     {
-        "id": "auto_1765807687_15",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "descricao": "Disney+",
         "valor": 15.0,
         "data": "2025-12-15",
         "categoria_id": "cat_subs_auto",
-        "tipo": "despesa"
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765807687_15"
+    },
+    {
+        "descricao": "Prime Video",
+        "valor": 4.49,
+        "data": "2025-12-26",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765840798_26"
+    },
+    {
+        "descricao": "iCloud+ 200GB",
+        "valor": 2.99,
+        "data": "2025-12-20",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1765840798_20"
+    },
+    {
+        "descricao": "Telemovel 2 Cart\u00f5es",
+        "valor": 13.0,
+        "data": "2025-12-01",
+        "categoria_id": "cat_subs_auto",
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "auto_1766365455_1"
+    },
+    {
+        "descricao": "Gasolina",
+        "valor": 25.0,
+        "data": "2025-12-22",
+        "categoria_id": "c2",
+        "tipo": "despesa",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "t1766365477"
     }
 ]

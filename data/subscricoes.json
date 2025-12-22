@@ -1,92 +1,92 @@
 [
     {
-        "id": "s1764636445",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Prime Video",
         "valor": 4.49,
         "dia": 26,
         "icon": "fab fa-amazon",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764636445"
     },
     {
-        "id": "s1764636530",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "iCloud+ 200GB",
         "valor": 2.99,
         "dia": 20,
         "icon": "fas fa-cloud",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764636530"
     },
     {
-        "id": "s1764636723",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Adobe Lightroom",
         "valor": 14.98,
         "dia": 5,
         "icon": "fas fa-camera-retro",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764636723"
     },
     {
-        "id": "s1764637036",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Copilot",
         "valor": 8.67,
         "dia": 9,
         "icon": "fab fa-github",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764637036"
     },
     {
-        "id": "s1764637069",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Telemovel 2 Cart\u00f5es",
-        "valor": 12.0,
+        "valor": 13.0,
         "dia": 1,
         "icon": "fas fa-mobile-alt",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764637069"
     },
     {
-        "id": "s1764637151",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Renda Casa",
         "valor": 165.0,
         "dia": 8,
         "icon": "fas fa-home",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764637151"
     },
     {
-        "id": "s1764637241",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Internet",
         "valor": 7.59,
         "dia": 8,
         "icon": "fas fa-wifi",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764637241"
     },
     {
-        "id": "s1764637965",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Elements Gym",
         "valor": 13.98,
         "dia": 31,
         "icon": "fas fa-dumbbell",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1764637965"
     },
     {
-        "id": "s1765807338",
-        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
         "nome": "Netflix",
         "valor": 12.0,
         "dia": 15,
         "icon": "fab fa-netflix",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "403164b3-97d2-4e16-b203-761336756e6a",
+        "id": "s1765807338"
     },
     {
-        "id": "s1765807682",
-        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
         "nome": "Disney+",
         "valor": 15.0,
         "dia": 15,
         "icon": "fab fa-fort-awesome",
-        "categoria_id": "cat_subs_auto"
+        "categoria_id": "cat_subs_auto",
+        "user_id": "e462ab66-837d-4377-807a-c26f9cb0ce12",
+        "id": "s1765807682"
     }
 ]
